@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>csgo网页版在线玩1.6_反恐精英1.6网页版入口_免下载在线对战</title>
+<meta name="description" content="csgo网页版在线玩1.6专区，介绍反恐精英1.6网页版在线玩法、武器地图、对战模式与操作技巧，无需下载即可体验经典射击。">
+<meta name="keywords" content="csgo网页版在线玩1.6,反恐精英1.6网页版,免下载在线射击,cs1.6网页版对战,经典fps在线玩">
+<link rel="canonical" href="https://example.com/csgo-1-6-web/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="csgo网页版在线玩1.6_反恐精英1.6网页版入口_免下载在线对战">
+<meta property="og:description" content="csgo网页版在线玩1.6，重温经典反恐精英射击体验，无需下载，浏览器即可开战。">
+<meta property="og:locale" content="zh_CN">
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-deep:#0b3d91;
+  --accent:#f0a020;
+  --ink:#111a2b;
+  --ink-2:#38445c;
+  --ink-3:#6b7890;
+  --line:#dfe6f2;
+  --surface:#ffffff;
+  --surface-2:#f4f7fd;
+  --surface-3:#e9f0fb;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(17,26,43,.10);
+  --shadow-sm:0 4px 14px rgba(17,26,43,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--surface-2);
+  line-height:1.8;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+::selection{background:var(--brand);color:#fff}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+
+/* 顶部进度条 */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));z-index:999;transition:width .15s linear}
+
+/* 头部 */
+header.site{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:1rem;padding:.8rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;letter-spacing:.02em;color:var(--brand-deep)}
+.logo .mark{width:2.1rem;height:2.1rem;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-deep));color:#fff;display:grid;place-items:center;font-size:1.05rem;box-shadow:var(--shadow-sm)}
+.logo small{display:block;font-size:.68rem;font-weight:500;color:var(--ink-3);letter-spacing:.14em;line-height:1}
+nav.main{margin-left:auto}
+nav.main ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+nav.main a{padding:.45rem .8rem;border-radius:999px;font-size:.95rem;color:var(--ink-2);transition:background .2s,color .2s}
+nav.main a:hover,nav.main a:focus-visible{background:var(--surface-3);color:var(--brand-deep)}
+nav.main a.active{background:var(--brand);color:#fff}
+.navtoggle{display:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.4rem .7rem;color:var(--ink)}
+.searchbtn{background:var(--surface-3);border:none;border-radius:10px;padding:.5rem .75rem;color:var(--brand-deep);font-weight:600}
+
+/* 搜索面板 */
+#searchPanel{display:none;background:var(--surface);border-bottom:1px solid var(--line)}
+#searchPanel.open{display:block}
+.searchrow{display:flex;gap:.6rem;padding:.9rem 0}
+.searchrow input{flex:1;padding:.65rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink)}
+.searchrow input:focus{border-color:var(--brand);background:#fff}
+.searchrow button{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:.65rem 1rem;color:var(--ink-2)}
+.searchhint{font-size:.86rem;color:var(--ink-3);padding-bottom:.7rem}
+
+/* 英雄区 */
+.hero{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 80% -10%,#2b5fd0,#0b3d91 60%,#092a66);color:#fff}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:46px 46px;pointer-events:none}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;padding:3.4rem 0 3rem}
+.hero h1{font-size:clamp(1.6rem,4vw,2.6rem);line-height:1.3;margin:.4rem 0 1rem}
+.hero .eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.16em;padding:.3rem .8rem;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}
+.hero p{color:#dbe6fb;max-width:44rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;border-radius:999px;padding:.7rem 1.4rem;font-weight:700;border:none;transition:transform .18s,box-shadow .18s,background .18s}
+.btn.primary{background:var(--accent);color:#20160a;box-shadow:0 10px 24px rgba(240,160,32,.35)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(240,160,32,.45)}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn.ghost:hover{background:rgba(255,255,255,.2)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.stats b{display:block;font-size:1.5rem;color:#fff}
+.stats span{font-size:.85rem;color:#b9cbf0}
+.hero-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:18px;overflow:hidden}
+.hero-card figcaption{padding:.8rem 1rem;font-size:.86rem;color:#cddcf8}
+.hero-card figure{margin:0}
+
+/* 通用区块 */
+section{padding:3.2rem 0}
+.sec-head{display:flex;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.sec-head h2{font-size:clamp(1.3rem,2.6vw,1.85rem);margin:0;color:var(--brand-deep);line-height:1.35}
+.sec-head .sub{color:var(--ink-3);font-size:.94rem;margin:0 0 .2rem}
+.kicker{display:inline-block;font-size:.74rem;letter-spacing:.16em;color:var(--brand);font-weight:700;margin-bottom:.35rem}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c8d8f5}
+.card h3{margin:.2rem 0 .5rem;font-size:1.08rem;color:var(--ink)}
+.card p{margin:0;color:var(--ink-2);font-size:.94rem}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.grid-2{display:grid;grid-template-columns:1.1fr .9fr;gap:1.6rem;align-items:start}
+
+/* 地图卡 */
+.map-card{overflow:hidden;padding:0}
+.map-card .thumb{position:relative;background:var(--surface-3)}
+.map-card .thumb img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.map-card .body{padding:1rem 1.15rem 1.2rem}
+.tagline{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.7rem}
+.tag{font-size:.75rem;padding:.18rem .6rem;border-radius:999px;background:var(--surface-3);color:var(--brand-deep);font-weight:600}
+.map-card.sel{border-color:var(--brand);box-shadow:0 0 0 2px rgba(31,111,235,.25)}
+.fav{margin-top:.9rem;display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:.35rem .85rem;font-size:.85rem;color:var(--ink-2);transition:.2s}
+.fav:hover{border-color:var(--brand);color:var(--brand-deep)}
+.fav.on{background:#fff4e2;border-color:var(--accent);color:#7a4c00;font-weight:700}
+
+/* 步骤 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;counter-reset:s}
+.step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.1rem 1.1rem;box-shadow:var(--shadow-sm)}
+.step::before{counter-increment:s;content:"0" counter(s);position:absolute;top:-14px;left:1.1rem;background:var(--brand);color:#fff;font-weight:800;font-size:.8rem;padding:.2rem .55rem;border-radius:8px}
+.step h3{font-size:1rem;margin:.6rem 0 .4rem}
+.step p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+/* 技巧列表 */
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
+.tips li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:.95rem 1.1rem;box-shadow:var(--shadow-sm)}
+.tips li strong{color:var(--brand-deep);display:block;margin-bottom:.15rem}
+.tips li span{color:var(--ink-2);font-size:.93rem}
+
+/* 筛选栏 */
+.filters{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1.3rem}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:.4rem .95rem;font-size:.9rem;transition:.2s}
+.filters button:hover{border-color:var(--brand);color:var(--brand-deep)}
+.filters button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+
+/* 评论 */
+.comment{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;box-shadow:var(--shadow-sm);margin-bottom:.9rem}
+.comment .who{display:flex;align-items:center;gap:.6rem;margin-bottom:.45rem}
+.avatar{width:2.2rem;height:2.2rem;border-radius:50%;background:linear-gradient(135deg,var(--brand),#7aa7f5);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.comment .meta{font-size:.8rem;color:var(--ink-3)}
+.comment p{margin:.2rem 0 .7rem;color:var(--ink-2);font-size:.95rem}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.act{border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:.3rem .8rem;font-size:.84rem;color:var(--ink-2);transition:.2s}
+.act:hover{border-color:var(--brand);color:var(--brand-deep)}
+.act.liked{background:#e8f1ff;border-color:var(--brand);color:var(--brand-deep);font-weight:700}
+.act.saved{background:#fff4e2;border-color:var(--accent);color:#7a4c00;font-weight:700}
+
+/* 新闻 */
+.news{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+.news article{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem;box-shadow:var(--shadow-sm);transition:.2s}
+.news article:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.news time{font-size:.8rem;color:var(--brand);font-weight:700}
+.news h3{font-size:1rem;margin:.35rem 0 .45rem}
+.news p{margin:0;font-size:.92rem;color:var(--ink-2)}
+
+/* FAQ */
+.faq{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:none}
+.faq summary{cursor:pointer;padding:1rem 1.2rem;font-weight:700;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;transition:background .2s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brand);font-size:1.2rem;font-weight:800}
+.faq details[open] summary::after{content:"–"}
+.faq summary:hover{background:var(--surface-2)}
+.faq .ans{padding:0 1.2rem 1.1rem;color:var(--ink-2);font-size:.94rem}
+
+/* 弹窗 */
+.modal{position:fixed;inset:0;background:rgba(9,22,48,.55);display:none;place-items:center;z-index:120;padding:1.2rem}
+.modal.show{display:grid}
+.modal-box{background:var(--surface);border-radius:16px;max-width:520px;width:100%;padding:1.6rem;box-shadow:0 24px 60px rgba(0,0,0,.3);position:relative}
+.modal-box h3{margin:0 0 .6rem;color:var(--brand-deep)}
+.modal-box p{color:var(--ink-2);font-size:.94rem}
+.modal-close{position:absolute;top:.7rem;right:.8rem;border:none;background:var(--surface-2);width:2rem;height:2rem;border-radius:50%;color:var(--ink-2)}
+.modal-box input,.modal-box textarea{width:100%;padding:.65rem .85rem;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);margin:.4rem 0 1rem;font:inherit}
+
+/* Toast */
+#toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:200}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 回到顶部 */
+#top{position:fixed;right:1.2rem;bottom:1.4rem;width:2.8rem;height:2.8rem;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--brand-deep);box-shadow:var(--shadow);display:none;place-items:center;z-index:90;font-size:1.1rem}
+#top.show{display:grid}
+
+/* 页脚 */
+footer.site{background:#0b1c3a;color:#c3d3f0;margin-top:2rem;padding:2.6rem 0 1.4rem}
+footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+footer.site h4{color:#fff;font-size:.98rem;margin:0 0 .7rem}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-size:.9rem}
+footer.site a:hover{color:var(--accent)}
+footer.site .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#8ea5cc;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .hero-inner{grid-template-columns:1fr;padding:2.6rem 0 2.2rem}
+  .grid-2{grid-template-columns:1fr}
+  footer.site .cols{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  nav.main{position:absolute;top:100%;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--line);display:none;padding:.6rem 1rem 1rem;box-shadow:var(--shadow)}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.2rem}
+  nav.main a{display:block;padding:.6rem .8rem}
+  .navtoggle{display:inline-flex}
+  .grid-3,.grid-4,.news{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  section{padding:2.4rem 0}
+  footer.site .cols{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top-anchor" aria-label="返回首页">
+      <span class="mark" aria-hidden="true">1.6</span>
+      <span>csgo网页版在线玩1.6<small>CS 1.6 WEB ARENA</small></span>
+    </a>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro">玩法概览</a></li>
+        <li><a href="#maps">经典地图</a></li>
+        <li><a href="#modes">对战模式</a></li>
+        <li><a href="#guide">上手步骤</a></li>
+        <li><a href="#skills">进阶技巧</a></li>
+        <li><a href="#news">最新资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <button class="searchbtn" id="searchBtn" aria-label="打开搜索">搜索</button>
+    <button class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+  </div>
+  <div id="searchPanel">
+    <div class="wrap">
+      <div class="searchrow">
+        <input id="searchInput" type="search" placeholder="搜索地图、模式或技巧，如：dust2、狙击、爆破" aria-label="站内搜索">
+        <button id="searchClear" type="button">清空</button>
+      </div>
+      <p class="searchhint" id="searchHint">输入关键词后，页面会自动高亮并筛选匹配的内容条目。</p>
+    </div>
+  </div>
+</header>
+
+<main id="top-anchor">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">无需下载 · 浏览器直接开战</span>
+        <h1 id="heroTitle">csgo网页版在线玩1.6：在浏览器里重温经典反恐精英</h1>
+        <p>从 de_dust2 的中路对枪，到 inferno 的香蕉道卡点，csgo网页版在线玩1.6把二十余年沉淀下来的射击手感、经济系统与团队配合，浓缩进一个打开就能玩的网页窗口。这里整理地图资料、模式说明、操作建议与版本动态，帮助新老玩家在反恐精英1.6网页版中快速找到自己的节奏。</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#guide">查看上手流程</a>
+          <a class="btn ghost" href="#maps">浏览经典地图</a>
+        </div>
+        <div class="stats" aria-label="平台数据概览">
+          <div><b>18</b><span>收录经典地图</span></div>
+          <div><b>6</b><span>主流对战模式</span></div>
+          <div><b>0</b><span>客户端安装步骤</span></div>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=70" alt="csgo网页版在线玩1.6的射击对战场景氛围图" loading="lazy" width="900" height="600">
+        <figcaption>经典战术射击的对峙瞬间——在 csgo网页版在线玩1.6 中，每一次转身决定胜负。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="intro">
+    <div class="wrap">
+      <p class="kicker">PLAY OVERVIEW</p>
+      <div class="sec-head">
+        <h2>csgo网页版在线玩1.6 是什么体验</h2>
+        <p class="sub">从技术形态到玩法内核，一次说清</p>
+      </div>
+      <div class="grid-3">
+        <article class="card" data-key="浏览器 免下载 网页 秒开 体验">
+          <h3>浏览器即开即玩</h3>
+          <p>反恐精英1.6网页版依托浏览器图形能力运行，打开页面、选择房间、点击进入即可开始，不需要下载安装包，也不占用本地磁盘空间。对只想随时随地来一局的玩家来说，这种免下载在线射击的形态足够轻量。</p>
+        </article>
+        <article class="card" data-key="经典 手感 移动 弹道 准星 版本">
+          <h3>熟悉的经典手感</h3>
+          <p>移动加速度、蹲走压枪、手枪点射节奏，这些构成 cs1.6网页版对战记忆的关键参数被尽量保留。老玩家能在几发子弹之内找回肌肉记忆，新玩家也能在清晰的准星与弹道中理解什么叫"节奏型射击"。</p>
+        </article>
+        <article class="card" data-key="经济 系统 回合 团队 配合">
+          <h3>回合制经济博弈</h3>
+          <p>每一回合的买枪预算、连胜奖励与保枪决策，都构成经典fps在线玩的策略层。是强起赌一把，还是存钱跳过一回合？这些判断比枪法更能拉开团队差距，也是1.6版本最耐嚼的部分。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="maps">
+    <div class="wrap">
+      <p class="kicker">CLASSIC MAPS</p>
+      <div class="sec-head">
+        <h2>经典地图图鉴</h2>
+        <p class="sub">点击标签筛选，收藏你想优先练习的地图</p>
+      </div>
+      <div class="filters" id="mapFilters" role="tablist" aria-label="地图分类筛选">
+        <button class="on" data-filter="all" role="tab" aria-selected="true">全部</button>
+        <button data-filter="爆破" role="tab" aria-selected="false">爆破</button>
+        <button data-filter="人质" role="tab" aria-selected="false">人质</button>
+        <button data-filter="狙击" role="tab" aria-selected="false">狙击友好</button>
+        <button data-filter="室内" role="tab" aria-selected="false">室内巷战</button>
+      </div>
+      <div class="grid-3" id="mapGrid">
+        <article class="card map-card" data-tags="爆破 狙击" data-key="dust2 沙城 中学 狙 架点">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=70" alt="de_dust2 沙城地图的沙漠巷战风格示意" loading="lazy" width="800" height="450"></div>
+          <div class="body">
+            <h3>de_dust2 · 沙城</h3>
+            <p>中路对枪、A 大压枪、B 点绕后，沙城几乎是 csgo网页版在线玩1.6 教学的第一课。视野开阔，狙击手威胁极大，团队必须算好封烟时机与闪光角度。</p>
+            <div class="tagline"><span class="tag">爆破</span><span class="tag">狙击友好</span></div>
+            <button class="fav" type="button" aria-pressed="false">☆ 收藏练习</button>
+          </div>
+        </article>
+        <article class="card map-card" data-tags="爆破 室内" data-key="inferno 炼狱小镇 香蕉道 短巷">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=70" alt="de_inferno 炼狱小镇的狭窄巷战地图示意" loading="lazy" width="800" height="450"></div>
+          <div class="body">
+            <h3>de_inferno · 炼狱小镇</h3>
+            <p>香蕉道的火瓶封锁、短巷的近身交火，让这张图成为投掷物与卡点意识的试金石。室内巷战频繁，听声辨位的重要性往往超过绝对枪法。</p>
+            <div class="tagline"><span class="tag">爆破</span><span class="tag">室内巷战</span></div>
+            <button class="fav" type="button" aria-pressed="false">☆ 收藏练习</button>
+          </div>
+        </article>
+        <article class="card map-card" data-tags="人质 室内" data-key="office 办公大楼 人质 近战">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=70" alt="cs_office 办公大楼人质地图的室内近战风格示意" loading="lazy" width="800" height="450"></div>
+          <div class="body">
+            <h3>cs_office · 办公大楼</h3>
+            <p>纯室内人质玩法，走廊与办公隔间构成大量短距离遭遇战。霰弹枪与冲锋枪在这里性价比极高，反恐精英1.6网页版中很适合练习近战预瞄。</p>
+            <div class="tagline"><span class="tag">人质</span><span class="tag">室内巷战</span></div>
+            <button class="fav" type="button" aria-pressed="false">☆ 收藏练习</button>
+          </div>
+        </article>
+        <article class="card map-card" data-tags="爆破 狙击" data-key="nuke 核子 双点 工厂 狙击">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=70" alt="de_nuke 核子工厂地图的工业双点结构示意" loading="lazy" width="800" height="450"></div>
+          <div class="body">
+            <h3>de_nuke · 核子工厂</h3>
+            <p>上下双点结构让转点速度成为关键，外场长枪对射与地下室近战交错出现。熟悉音效方向，才能在免下载在线射击中判断对手来自上层还是地下。</p>
+            <div class="tagline"><span class="tag">爆破</span><span class="tag">狙击友好</span></div>
+            <button class="fav" type="button" aria-pressed="false">☆ 收藏练习</button>
+          </div>
+        </article>
+        <article class="card map-card" data-tags="人质" data-key="italy 意大利 教堂 市场 人质">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=800&q=70" alt="cs_italy 意大利人质地图的街市建筑示意" loading="lazy" width="800" height="450"></div>
+          <div class="body">
+            <h3>cs_italy · 意大利</h3>
+            <p>街市、教堂与窄巷的组合，让整张图充满立体纵深。人质分布在建筑内部，需要团队分工牵引火力，是经典fps在线玩中很讲究配合的人质图。</p>
+            <div class="tagline"><span class="tag">人质</span></div>
+            <button class="fav" type="button" aria-pressed="false">☆ 收藏练习</button>
+          </div>
+        </article>
+        <article class="card map-card" data-tags="爆破 狙击 室内" data-key="train 列车 铁轨 狙 车库">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=800&q=70" alt="de_train 列车调车场地图的铁轨与车厢结构示意" loading="lazy" width="800" height="450"></div>
+          <div class="body">
+            <h3>de_train · 列车调车场</h3>
+            <p>车厢缝隙中的一秒出手、车库内的贴脸交火，构成这张图最鲜明的对抗节奏。想要在 cs1.6网页版对战中打出压制，先学会读车厢走位。</p>
+            <div class="tagline"><span class="tag">爆破</span><span class="tag">狙击友好</span></div>
+            <button class="fav" type="button" aria-pressed="false">☆ 收藏练习</button>
+          </div>
+        </article>
+      </div>
+      <p class="searchhint" id="filterHint" style="margin-top:1rem">当前显示全部 6 张经典地图。</p>
+    </div>
+  </section>
+
+  <section id="modes">
+    <div class="wrap">
+      <p class="kicker">GAME MODES</p>
+      <div class="sec-head">
+        <h2>对战模式与匹配方式</h2>
+        <p class="sub">不同节奏，对应不同人群</p>
+      </div>
+      <div class="grid-4">
+        <article class="card">
+          <h3>爆破模式</h3>
+          <p>安放与拆除 C4 的经典目标对抗，回合制经济完整，是反恐精英1.6网页版的核心玩法。</p>
+        </article>
+        <article class="card">
+          <h3>人质救援</h3>
+          <p>护送人质返回指定区域，节奏更慢、信息更杂，考验沟通与绕路判断能力。</p>
+        </article>
+        <article class="card">
+          <h3>死斗热身</h3>
+          <p>无限复活、即时重生，用于快速找手感。适合新手在 csgo网页版在线玩1.6 中熟悉准星与喷点。</p>
+        </article>
+        <article class="card">
+          <h3>狙击专项</h3>
+          <p>限定长枪环境，重点训练架点反应与开镜节奏，常见于沙城、调车场等开阔地图。</p>
+        </article>
+        <article class="card">
+          <h3>团队混战</h3>
+          <p>多队轮换上场，单局时间短，适合碎片时间体验免下载在线射击的爽快感。</p>
+        </article>
+        <article class="card">
+          <h3>刀战娱乐</h3>
+          <p>取消枪械，完全依靠走位与时机。看似轻松，实则是理解身法加速机制的最佳途径。</p>
+        </article>
+        <article class="card">
+          <h3>训练靶场</h3>
+          <p>固定靶与移动靶结合，提供弹道可视化反馈，帮助梳理压枪节奏与点射间隔。</p>
+        </article>
+        <article class="card">
+          <h3>自定义房间</h3>
+          <p>自由设定回合数、金钱与地图池，方便朋友之间组队切磋，也便于团队约定练习内容。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="wrap">
+      <p class="kicker">GET STARTED</p>
+      <div class="sec-head">
+        <h2>四步上手 csgo网页版在线玩1.6</h2>
+        <p class="sub">从打开页面到完成第一局对战</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>准备设备</h3>
+          <p>建议使用桌面浏览器并开启硬件加速，关闭多余的标签页释放内存。鼠标灵敏度设置在中等偏低区间更利于稳定压枪。</p>
+        </div>
+        <div class="step">
+          <h3>调整设置</h3>
+          <p>先设定分辨率与视野范围，再校准鼠标灵敏度。把准星颜色调成与常见场景对比明显的色调，能显著提升 cs1.6网页版对战的识别效率。</p>
+        </div>
+        <div class="step">
+          <h3>选择地图与模式</h3>
+          <p>新手建议从沙城的死斗模式开始，熟悉移动与射击间隔。有基础之后再进入爆破回合，体会经济管理与团队配合。</p>
+        </div>
+        <div class="step">
+          <h3>组队开打</h3>
+          <p>邀请固定队友，约定报点用语与进攻节奏。经典fps在线玩最怕各自为战，清晰的沟通往往比个人击杀数更影响胜负。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="grid-2">
+        <div>
+          <p class="kicker">SKILL LAB</p>
+          <div class="sec-head">
+            <h2>进阶技巧与练习方法</h2>
+            <p class="sub">把练习拆成可执行的日常动作</p>
+          </div>
+          <ul class="tips">
+            <li><strong>压枪先练点射</strong><span>在训练靶场中，以3到5发为一组练习短点射，关注准星回正的时间点，而不是追求单发命中率。连续点射的稳定性，是反恐精英1.6网页版最实用的基本功。</span></li>
+            <li><strong>预瞄而非反应</strong><span>经过转角前把准星放在对手最可能出现的头部高度。免下载在线射击中网络延迟无法完全消除，靠预瞄抢占先手比临场反应更可靠。</span></li>
+            <li><strong>听声辨位分三层</strong><span>先判断距离，再判断方向，最后判断上下层。沙城和核子工厂都存在明显的垂直结构，仅凭左右声道会让判断失误率大幅上升。</span></li>
+            <li><strong>学会花小钱办大事</strong><span>闪光弹与烟雾弹的性价比常被低估。一个到位的闪光，可能比一把长枪更直接地改变回合走向，这也是 cs1.6网页版对战中最容易被忽略的策略层。</span></li>
+            <li><strong>建立固定的报点用语</strong><span>用简短、统一的地点称呼，让队友在三秒之内接收到信息。混乱的语音交流不仅无益，还会掩盖真正的关键脚步声。</span></li>
+          </ul>
+        </div>
+        <aside>
+          <div class="card" style="position:sticky;top:5.5rem">
+            <h3>一局之内的节奏建议</h3>
+            <p>前30秒用于控制关键位置，中间30秒根据信息决定转点或强攻，最后30秒围绕目标物展开争夺。把一盘游戏切成三段，比一上来就盲目冲锋更容易拿到优势。</p>
+            <button class="btn primary" style="margin-top:1rem" id="copyBtn" type="button">复制本页链接</button>
+            <button class="btn ghost" style="margin-top:1rem;background:var(--surface-3);color:var(--brand-deep);border-color:var(--line)" id="postBtn" type="button">投稿你的技巧</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <p class="kicker">LATEST NEWS</p>
+      <div class="sec-head">
+        <h2>版本动态与玩家资讯</h2>
+        <p class="sub">关注 csgo网页版在线玩1.6 的近期变化</p>
+      </div>
+      <div class="news">
+        <article>
+          <time datetime="2026-12-03">2026-12-03</time>
+          <h3>冬季地图轮换上线</h3>
+          <p>新一轮地图池调整完成，炼狱小镇与列车调车场的权重提升，沙城仍保持热门首位。玩家在 csgo网页版在线玩1.6 中进入房间时，可优先看到当季推荐地图。</p>
+        </article>
+        <article>
+          <time datetime="2026-11-26">2026-11-26</time>
+          <h3>狙击专项房间扩容</h3>
+          <p>针对长枪练习需求的增长，狙击专项房间开放更多时段。喜欢反恐精英1.6网页版的玩家，可在晚间时段获得更稳定的对局匹配体验。</p>
+        </article>
+        <article>
+          <time datetime="2026-11-18">2026-11-18</time>
+          <h3>投掷物落点教学更新</h3>
+          <p>新增香蕉道与沙城中路的封烟、闪光落点演示，配合慢速回放帮助理解投掷轨迹，适合希望提升团队配合质量的经典fps在线玩玩家。</p>
+        </article>
+        <article>
+          <time datetime="2026-11-07">2026-11-07</time>
+          <h3>移动端操作优化说明</h3>
+          <p>针对触屏设备的灵敏度曲线做了微调，减少大幅滑动时的准星漂移。cs1.6网页版对战在手机端的手感因此更接近桌面体验，但建议仍以桌面为主力。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="voice">
+    <div class="wrap">
+      <p class="kicker">PLAYER VOICES</p>
+      <div class="sec-head">
+        <h2>玩家点评与互动</h2>
+        <p class="sub">点赞、收藏与评论都能即时反馈</p>
+      </div>
+      <div id="comments">
+        <article class="comment">
+          <div class="who">
+            <span class="avatar" aria-hidden="true">沙</span>
+            <div>
+              <strong>沙城老炮</strong>
+              <div class="meta">爆破模式 · 常驻沙城</div>
+            </div>
+          </div>
+          <p>下班打开浏览器就能来一局，免下载这点真的太省事。中路对枪的手感比想象中稳，压枪节奏能找回当年在网吧的感觉。</p>
+          <div class="actions">
+            <button class="act like" type="button" aria-pressed="false">♥ 点赞 <span class="num">36</span></button>
+            <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="act reply" type="button">展开回复</button>
+          </div>
+          <p class="replytext" hidden>回复：同感，沙城建议先练A大卡点，站住角度之后胜率提升很明显。</p>
+        </article>
+        <article class="comment">
+          <div class="who">
+            <span class="avatar" aria-hidden="true">狙</span>
+            <div>
+              <strong>一支穿云箭</strong>
+              <div class="meta">狙击专项 · 调车场常客</div>
+            </div>
+          </div>
+          <p>车厢缝隙那一下开镜太快容易丢节奏，练了几天预瞄高度之后稳定多了。csgo网页版在线玩1.6 的狙击房间很适合专门打磨这个细节。</p>
+          <div class="actions">
+            <button class="act like" type="button" aria-pressed="false">♥ 点赞 <span class="num">21</span></button>
+            <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="act reply" type="button">展开回复</button>
+          </div>
+          <p class="replytext" hidden>回复：把开镜灵敏度调低一点，缝隙对狙的容错会明显提高。</p>
+        </article>
+        <article class="comment">
+          <div class="who">
+            <span class="avatar" aria-hidden="true">新</span>
+            <div>
+              <strong>刚入坑的小李</strong>
+              <div class="meta">新手 · 正在死斗阶段</div>
+            </div>
+          </div>
+          <p>第一次玩反恐精英1.6网页版，死斗模式练了两天，从乱扫到能打短点射。文章里的压枪建议帮助挺大，但是人质图还是容易迷路。</p>
+          <div class="actions">
+            <button class="act like" type="button" aria-pressed="false">♥ 点赞 <span class="num">14</span></button>
+            <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="act reply" type="button">展开回复</button>
+          </div>
+          <p class="replytext" hidden>回复：人质图先跟着队友走两轮，记住目标点和回防路线就不难了。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <p class="kicker">FAQ</p>
+      <div class="sec-head">
+        <h2>常见问题解答</h2>
+        <p class="sub">关于 csgo网页版在线玩1.6 的典型疑问</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>csgo网页版在线玩1.6 需要下载客户端吗？</summary>
+          <div class="ans">不需要。页面在浏览器内完成加载与运行，打开后选择地图与模式即可进入对局。如果画面出现卡顿，建议关闭其他占用资源的标签页，并确认浏览器已开启硬件加速。</div>
+        </details>
+        <details>
+          <summary>反恐精英1.6网页版和完整版本区别大吗？</summary>
+          <div class="ans">核心玩法、地图结构与回合规则保持一致，差异主要体现在渲染细节和部分界面元素上。对追求经典fps在线玩体验的玩家来说，操作手感与策略环节的完整度是最重要的部分。</div>
+        </details>
+        <details>
+          <summary>新手应该先玩哪种模式？</summary>
+          <div class="ans">推荐从死斗热身开始，专注移动与点射；熟悉之后再进入爆破回合，逐步理解经济管理与队友配合。训练靶场也很适合作为每天十分钟的固定功课。</div>
+        </details>
+        <details>
+          <summary>为什么狙击对枪时反应总慢半拍？</summary>
+          <div class="ans">多数情况不是反应问题，而是预瞄位置与开镜时机的问题。尝试把准星预先放在对手头部高度，并在转角前完成开镜，把"找目标"变成"等目标进入准星"。</div>
+        </details>
+        <details>
+          <summary>手机上能玩 cs1.6网页版对战吗？</summary>
+          <div class="ans">可以进入对局并完成基础操作，但触屏在微调瞄准上天然不如鼠标。若条件允许，仍建议使用桌面浏览器与鼠标键盘，以获得更稳定的压枪和更精确的节奏控制。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>csgo网页版在线玩1.6</h4>
+        <p style="font-size:.9rem;margin:0;color:#a8bcdf">经典战术射击的浏览器形态，免下载在线射击，随时进入回合制对抗。本页提供地图、模式、技巧与动态资讯，帮助玩家更高效地上手与提升。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#intro">玩法概览</a></li>
+          <li><a href="#maps">经典地图</a></li>
+          <li><a href="#modes">对战模式</a></li>
+          <li><a href="#guide">上手步骤</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>进阶内容</h4>
+        <ul>
+          <li><a href="#skills">技巧练习</a></li>
+          <li><a href="#news">版本动态</a></li>
+          <li><a href="#voice">玩家点评</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>参与互动</h4>
+        <ul>
+          <li><a href="#voice">发表你的看法</a></li>
+          <li><a href="#skills">提交技巧投稿</a></li>
+          <li><a href="#maps">收藏练习地图</a></li>
+          <li><a href="#top-anchor">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 csgo网页版在线玩1.6 专区 · 内容整理与玩家社区</span>
+      <span>浏览器直接开战 · 免下载在线射击</span>
+    </div>
+  </div>
+</footer>
+
+<button id="top" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="postModal" role="dialog" aria-modal="true" aria-labelledby="postTitle">
+  <div class="modal-box">
+    <button class="modal-close" type="button" data-close aria-label="关闭">×</button>
+    <h3 id="postTitle">投稿你的技巧</h3>
+    <p>分享你在 csgo网页版在线玩1.6 中的实战心得，编辑会整理后展示在页面中。</p>
+    <label for="postName" style="font-size:.88rem;color:var(--ink-3)">昵称</label>
+    <input id="postName" type="text" placeholder="例如：沙城老炮">
+    <label for="postText" style="font-size:.88rem;color:var(--ink-3)">技巧内容</label>
+    <textarea id="postText" rows="4" placeholder="描述你的练习方法或地图经验"></textarea>
+    <button class="btn primary" id="postSubmit" type="button">提交投稿</button>
+  </div>
+</div>
+
+<script>
+// 顶部进度条
+var progress = document.getElementById('progress');
+window.addEventListener('scroll', function(){
+  var h = document.documentElement;
+  var sc = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+  progress.style.width = Math.min(100, sc * 100) + '%';
+  document.getElementById('top').classList.toggle('show', h.scrollTop > 400);
+}, {passive:true});
+
+// 回到顶部
+document.getElementById('top').addEventListener('click', function(){
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+// 移动端导航折叠
+var navToggle = document.getElementById('navToggle');
+var mainNav = document.getElementById('mainNav');
+navToggle.addEventListener('click', function(){
+  var open = mainNav.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+mainNav.addEventListener('click', function(e){
+  if(e.target.tagName === 'A' && window.innerWidth <= 768){
+    mainNav.classList.remove('open');
+    navToggle.setAttribute('aria-expanded','false');
+  }
+});
+
+// 导航高亮
+var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+window.addEventListener('scroll', function(){
+  var pos = window.scrollY + 140, current = -1;
+  sections.forEach(function(s, i){
+    if(s && s.offsetTop <= pos) current = i;
+  });
+  navLinks.forEach(function(a, i){ a.classList.toggle('active', i === current); });
+}, {passive:true});
+
+// 搜索面板
+var searchBtn = document.getElementById('searchBtn');
+var searchPanel = document.getElementById('searchPanel');
+var searchInput = document.getElementById('searchInput');
+var searchHint = document.getElementById('searchHint');
+searchBtn.addEventListener('click', function(){
+  var open = searchPanel.classList.toggle('open');
+  if(open) searchInput.focus();
+});
+
+function runSearch(){
+  var q = searchInput.value.trim().toLowerCase();
+  var maps = document.querySelectorAll('#mapGrid .map-card');
+  var cards = document.querySelectorAll('section .card, .news article, .comment');
+  if(!q){
+    maps.forEach(function(m){ m.style.display = ''; });
+    document.querySelectorAll('section .card, .news article').forEach(function(c){ c.style.display = ''; });
+    searchHint.textContent = '输入关键词后，页面会自动高亮并筛选匹配的内容条目。';
+    return;
+  }
+  var count = 0;
+  maps.forEach(function(m){
+    var text = ((m.getAttribute('data-key') || '') + ' ' + m.textContent).toLowerCase();
+    var hit = text.indexOf(q) > -1;
+    m.style.display = hit ? '' : 'none';
+    if(hit) count++;
+  });
+  document.querySelectorAll('.news article').forEach(function(n){
+    var hit = n.textContent.toLowerCase().indexOf(q) > -1;
+    n.style.display = hit ? '' : 'none';
+  });
+  searchHint.textContent = q
+    ? ('关于“' + searchInput.value.trim() + '”的筛选结果：地图匹配 ' + count + ' 项，其它内容同步过滤。')
+    : '';
+}
+searchInput.addEventListener('input', runSearch);
+document.getElementById('searchClear').addEventListener('click', function(){
+  searchInput.value = '';
+  runSearch();
+  searchInput.focus();
+});
+
+// 地图标签筛选
+var filterBtns = document.querySelectorAll('#mapFilters button');
+var filterHint = document.getElementById('filterHint');
+filterBtns.forEach(function(btn){
+  btn.addEventListener('click', function(){
+    filterBtns.forEach(function(b){ b.classList.remove('on'); b.setAttribute('aria-selected','false'); });
+    btn.classList.add('on'); btn.setAttribute('aria-selected','true');
+    var f = btn.getAttribute('data-filter');
+    var shown = 0;
+    document.querySelectorAll('#mapGrid .map-card').forEach(function(card){
+      var tags = (card.getAttribute('data-tags') || '');
+      var hit = f === 'all' || tags.indexOf(f) > -1;
+      card.style.display = hit ? '' : 'none';
+      if(hit) shown++;
+    });
+    filterHint.textContent = f === 'all'
+      ? ('当前显示全部 ' + shown + ' 张经典地图。')
+      : ('筛选“' + f + '”类地图，共 ' + shown + ' 张。');
+  });
+});
+
+// 地图收藏切换
+document.querySelectorAll('.fav').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var on = btn.classList.toggle('on');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? '★ 已收藏' : '☆ 收藏练习';
+    if(on){
+      btn.closest('.map-card').classList.add('sel');
+      toast('已收藏该地图到练习清单');
+    }else{
+      btn.closest('.map-card').classList.remove('sel');
+      toast('已取消收藏');
+    }
+  });
+});
+
+// 点赞
+document.querySelectorAll('.act.like').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var num = btn.querySelector('.num');
+    var liked = btn.classList.toggle('liked');
+    btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    num.textContent = parseInt(num.textContent, 10) + (liked ? 1 : -1);
+  });
+});
+
+// 收藏评论
+document.querySelectorAll('.act.save').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var saved = btn.classList.toggle('saved');
+    btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+    toast(saved ? '评论已收藏' : '已取消收藏');
+  });
+});
+
+// 评论展开回复
+document.querySelectorAll('.act.reply').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var p = btn.closest('.comment').querySelector('.replytext');
+    var hidden = p.hasAttribute('hidden');
+    if(hidden){ p.removeAttribute('hidden'); btn.textContent = '收起回复'; }
+    else { p.setAttribute('hidden',''); btn.textContent = '展开回复'; }
+  });
+});
+
+// toast
+var toastEl = document.getElementById('toast');
+var toastTimer;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1800);
+}
+
+// 复制链接
+document.getElementById('copyBtn').addEventListener('click', function(){
+  var url = location.href;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(function(){ toast('页面链接已复制'); }, function(){ toast('复制失败，请手动复制地址栏链接'); });
+  }else{
+    var t = document.createElement('textarea');
+    t.value = url; document.body.appendChild(t); t.select();
+    try{ document.execCommand('copy'); toast('页面链接已复制'); }catch(e){ toast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(t);
+  }
+});
+
+// 投稿弹窗
+var postModal = document.getElementById('postModal');
+document.getElementById('postBtn').addEventListener('click', function(){
+  postModal.classList.add('show');
+  document.getElementById('postName').focus();
+});
+postModal.addEventListener('click', function(e){
+  if(e.target === postModal || e.target.hasAttribute('data-close')) postModal.classList.remove('show');
+});
+document.getElementById('postSubmit').addEventListener('click', function(){
+  var name = document.getElementById('postName').value.trim();
+  var text = document.getElementById('postText').value.trim();
+  if(!name || !text){ toast('请填写昵称与技巧内容'); return; }
+  postModal.classList.remove('show');
+  document.getElementById('postName').value = '';
+  document.getElementById('postText').value = '';
+  toast('投稿已提交，感谢分享');
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') postModal.classList.remove('show');
+});
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://example.com/csgo-1-6-web/#website",
+      "name": "csgo网页版在线玩1.6",
+      "url": "https://example.com/csgo-1-6-web/",
+      "inLanguage": "zh-CN",
+      "description": "csgo网页版在线玩1.6专区，介绍反恐精英1.6网页版在线玩法、武器地图、对战模式与操作技巧，无需下载即可体验经典射击。"
+    },
+    {
+      "@type": "Brand",
+      "name": "csgo网页版在线玩1.6",
+      "slogan": "浏览器直接开战，免下载在线射击",
+      "url": "https://example.com/csgo-1-6-web/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "csgo网页版在线玩1.6 需要下载客户端吗？",
+          "acceptedAnswer": {"@type":"Answer","text":"不需要。页面在浏览器内完成加载与运行，打开后选择地图与模式即可进入对局。"}
+        },
+        {
+          "@type": "Question",
+          "name": "反恐精英1.6网页版和完整版本区别大吗？",
+          "acceptedAnswer": {"@type":"Answer","text":"核心玩法、地图结构与回合规则保持一致，差异主要体现在渲染细节和部分界面元素上。"}
+        },
+        {
+          "@type": "Question",
+          "name": "新手应该先玩哪种模式？",
+          "acceptedAnswer": {"@type":"Answer","text":"推荐从死斗热身开始，专注移动与点射，熟悉之后再进入爆破回合。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
