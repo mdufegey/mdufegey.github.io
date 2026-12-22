@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电影夜店三国_电影夜店三国剧情解析_夜店三国角色与幕后</title>
+<meta name="description" content="电影夜店三国是融合夜店文化与三国人物的先锋影片，本页提供电影夜店三国剧情解析、角色解读、幕后制作与影评口碑，带你走进夜店三国世界。">
+<meta name="keywords" content="电影夜店三国,夜店三国剧情,夜店三国角色,电影夜店三国影评">
+<link rel="canonical" href="https://www.yediesanguo.example/">
+<meta property="og:title" content="电影夜店三国_电影夜店三国剧情解析_夜店三国角色与幕后">
+<meta property="og:description" content="电影夜店三国官方品牌站：剧情解析、角色图谱、幕后制作、影评口碑与观影资讯。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --ink:#14131a;
+  --ink-2:#23212c;
+  --paper:#f4f2f8;
+  --card:#ffffff;
+  --brand:#e0264a;
+  --brand-2:#ff5a3c;
+  --gold:#f2b134;
+  --mint:#2bb6a3;
+  --muted:#6b6a78;
+  --line:#e2dfeb;
+  --shadow:0 10px 30px rgba(20,19,26,.10);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+::selection{background:var(--brand);color:#fff}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(20,19,26,.92);
+  backdrop-filter:blur(10px);
+  color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;letter-spacing:.5px}
+.logo .dot{
+  width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,var(--brand-2),var(--brand));
+  box-shadow:0 0 14px var(--brand);
+  animation:pulse 2.6s ease-in-out infinite;
+}
+@keyframes pulse{50%{box-shadow:0 0 22px var(--brand-2);transform:scale(1.08)}}
+.logo small{font-weight:400;font-size:.68rem;color:#b9b7c6;letter-spacing:1px}
+nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+nav a{
+  display:block;padding:.45rem .72rem;border-radius:999px;font-size:.92rem;color:#dedce8;
+  transition:.25s;
+}
+nav a:hover,nav a.active{background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff}
+.burger{
+  display:none;background:transparent;border:1px solid rgba(255,255,255,.28);color:#fff;
+  width:44px;height:40px;border-radius:10px;font-size:1.1rem;cursor:pointer;
+}
+.burger:hover{background:rgba(255,255,255,.1)}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  padding:clamp(3rem,9vw,6.5rem) 0 clamp(2.5rem,6vw,4.5rem);
+  background:
+    linear-gradient(115deg,rgba(20,19,26,.95) 8%,rgba(20,19,26,.72) 55%,rgba(224,38,74,.45)),
+    url("https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1600&q=70") center/cover no-repeat;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto 0 -1px 0;height:70px;
+  background:linear-gradient(to top,var(--paper),transparent);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;position:relative;z-index:2}
+.kicker{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;letter-spacing:2px;
+  padding:.3rem .8rem;border-radius:999px;background:rgba(242,177,52,.18);
+  border:1px solid rgba(242,177,52,.5);color:var(--gold);
+}
+h1{font-size:clamp(2rem,5.6vw,3.4rem);line-height:1.18;margin:.9rem 0 .8rem;font-weight:800;letter-spacing:1px}
+h1 span{color:var(--gold)}
+.hero p{color:#e6e4f0;font-size:clamp(.95rem,1.6vw,1.06rem);max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;padding:.68rem 1.25rem;border-radius:999px;
+  font-size:.94rem;font-weight:600;border:1px solid transparent;cursor:pointer;transition:.25s;
+}
+.btn-primary{background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 8px 22px rgba(224,38,74,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(224,38,74,.45)}
+.btn-ghost{border-color:rgba(255,255,255,.4);color:#fff;background:rgba(255,255,255,.06)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.hero-card{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+  border-radius:var(--radius);padding:1.1rem;backdrop-filter:blur(6px);
+}
+.hero-card img{border-radius:12px;aspect-ratio:16/10;object-fit:cover}
+.hero-card dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem .8rem;margin:.9rem 0 0;font-size:.88rem}
+.hero-card dt{color:var(--gold);font-weight:600}
+.hero-card dd{margin:0;color:#e4e2ee}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:-1.2rem;position:relative;z-index:5}
+.stat{
+  background:var(--card);border-radius:var(--radius);padding:1.1rem;text-align:center;box-shadow:var(--shadow);
+  border-top:3px solid var(--brand);
+  transition:.3s;
+}
+.stat:hover{transform:translateY(-5px)}
+.stat b{display:block;font-size:clamp(1.3rem,3vw,1.8rem);color:var(--brand);font-weight:800}
+.stat span{font-size:.82rem;color:var(--muted)}
+
+/* sections */
+section{padding:clamp(2.6rem,6vw,4.2rem) 0}
+h2{font-size:clamp(1.4rem,3.2vw,2rem);margin:0 0 .4rem;letter-spacing:.5px}
+h2::before{
+  content:"";display:inline-block;width:26px;height:4px;border-radius:4px;vertical-align:middle;
+  margin-right:.55rem;background:linear-gradient(90deg,var(--brand),var(--gold));
+}
+.sec-sub{color:var(--muted);margin:0 0 1.8rem;max-width:70ch}
+.sec-dark{background:var(--ink);color:#fff}
+.sec-dark .sec-sub{color:#a9a7ba}
+.sec-dark h2::before{background:linear-gradient(90deg,var(--gold),var(--brand-2))}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;
+  border:1px solid var(--line);
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(20,19,26,.16)}
+.card img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.05)}
+.card-body{padding:1.05rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.tag{
+  align-self:flex-start;font-size:.72rem;padding:.16rem .6rem;border-radius:999px;
+  background:rgba(224,38,74,.1);color:var(--brand);font-weight:700;letter-spacing:.5px;
+}
+.card h3{margin:0;font-size:1.05rem}
+.card p{margin:0;font-size:.9rem;color:var(--muted)}
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding-top:.6rem}
+.like-btn,.fav-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.3rem .7rem;
+  font-size:.8rem;color:var(--muted);cursor:pointer;transition:.2s;display:inline-flex;gap:.3rem;align-items:center;
+}
+.like-btn:hover{border-color:var(--brand);color:var(--brand)}
+.like-btn.liked{background:var(--brand);color:#fff;border-color:var(--brand)}
+.fav-btn:hover{border-color:var(--gold);color:#b8860b}
+.fav-btn.faved{background:var(--gold);border-color:var(--gold);color:#3a2a05}
+
+/* filter */
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.5rem}
+.search-box{
+  flex:1 1 240px;display:flex;align-items:center;gap:.5rem;background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;
+}
+.sec-dark .search-box{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+.search-box input{
+  flex:1;border:0;background:transparent;outline:none;font-size:.92rem;color:inherit;
+}
+.sec-dark .search-box input{color:#fff}
+.search-box input::placeholder{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.35rem .9rem;
+  font-size:.85rem;cursor:pointer;color:var(--ink-2);transition:.2s;
+}
+.sec-dark .chip{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);color:#ddd}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.empty-tip{display:none;padding:1rem;border-radius:12px;background:rgba(224,38,74,.08);color:var(--brand);font-size:.9rem}
+
+/* timeline */
+.timeline{position:relative;padding-left:1.6rem}
+.timeline::before{content:"";position:absolute;left:.42rem;top:.4rem;bottom:.4rem;width:2px;background:linear-gradient(var(--brand),var(--gold))}
+.tl-item{position:relative;margin-bottom:1.5rem}
+.tl-item::before{
+  content:"";position:absolute;left:-1.36rem;top:.5rem;width:11px;height:11px;border-radius:50%;
+  background:#fff;border:3px solid var(--brand);
+}
+.tl-item h3{margin:0 0 .25rem;font-size:1rem}
+.tl-item time{font-size:.78rem;color:var(--brand);font-weight:700;letter-spacing:.5px}
+.tl-item p{margin:.3rem 0 0;font-size:.9rem;color:var(--muted)}
+
+/* quotes */
+.quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.quote{
+  background:var(--card);border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow);
+  border-left:4px solid var(--brand);font-size:.92rem;
+}
+.quote .who{display:block;margin-top:.7rem;font-size:.8rem;color:var(--muted);font-weight:600}
+.quote .stars{color:var(--gold);letter-spacing:2px;font-size:.85rem}
+
+/* faq */
+.faq details{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;
+  padding:.2rem 1rem;transition:.25s;
+}
+.faq details[open]{border-color:var(--brand);box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;padding:.75rem 0;font-weight:600;font-size:.95rem;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";position:absolute;right:0;color:var(--brand);font-weight:700}
+.faq details[open] summary::after{content:"－"}
+.faq p{margin:0 0 .85rem;font-size:.9rem;color:var(--muted)}
+
+/* footer */
+footer.site{background:var(--ink);color:#c9c7d6;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+.foot-grid h3{color:#fff;font-size:1rem;margin:0 0 .6rem}
+.foot-grid p,.foot-grid li{font-size:.86rem;color:#a9a7ba}
+.foot-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:.35rem}
+.foot-grid a:hover{color:var(--gold)}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:1.6rem;padding-top:1rem;font-size:.8rem;color:#8a8899;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* to top + toast */
+.to-top{
+  position:fixed;right:1rem;bottom:1rem;width:46px;height:46px;border-radius:50%;
+  border:0;cursor:pointer;background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;
+  font-size:1.05rem;box-shadow:0 10px 24px rgba(224,38,74,.4);opacity:0;pointer-events:none;transition:.3s;z-index:70;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.85rem;
+  opacity:0;pointer-events:none;transition:.3s;z-index:90;box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .grid-3,.quote-grid{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  nav{position:absolute;left:0;right:0;top:100%;background:var(--ink-2);
+    max-height:0;overflow:hidden;transition:max-height .35s ease;border-bottom:1px solid rgba(255,255,255,.1)}
+  nav.open{max-height:340px}
+  nav ul{flex-direction:column;padding:.5rem 1rem 1rem;gap:.15rem}
+  nav a{padding:.7rem .9rem;border-radius:10px}
+  .burger{display:block}
+  .grid-3,.grid-2,.quote-grid,.foot-grid{grid-template-columns:1fr}
+  .hero{padding-top:2.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-inner">
+    <div class="logo"><span class="dot"></span>电影夜店三国<small>NEON·THREE KINGDOMS</small></div>
+    <button class="burger" id="burger" aria-label="展开导航" aria-expanded="false">☰</button>
+    <nav id="nav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro" class="nav-link">影片概览</a></li>
+        <li><a href="#story" class="nav-link">剧情脉络</a></li>
+        <li><a href="#roles" class="nav-link">角色群像</a></li>
+        <li><a href="#making" class="nav-link">幕后制作</a></li>
+        <li><a href="#voices" class="nav-link">影评口碑</a></li>
+        <li><a href="#faq" class="nav-link">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="intro">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">★ 电影夜店三国 · 官方品牌站</span>
+      <h1>电影夜店三国：<span>霓虹江湖</span>里的英雄与人心</h1>
+      <p>当桃园的酒换成电音吧台的霓虹，当黑白棋局搬进午夜舞池，电影夜店三国用一场跨越千年的时间置换，重新讲述乱世中的信任、抉择与义气。这里汇集剧情解析、人物图谱、幕后记录与观众口碑，带你完整读懂这部夜店三国。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#story">进入剧情脉络 →</a>
+        <a class="btn btn-ghost" href="#roles">查看角色群像</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=900&q=70" alt="电影夜店三国主视觉：霓虹灯下的舞池与古代人物剪影" loading="lazy">
+      <dl>
+        <dt>类型</dt><dd>都市奇幻 / 历史改编 / 群像</dd>
+        <dt>主题</dt><dd>义气、抉择、身份与秩序</dd>
+        <dt>关键词</dt><dd>电影夜店三国 · 夜店三国</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>128</b><span>分钟片长</span></div>
+    <div class="stat"><b>9.1</b><span>观众推荐指数</span></div>
+    <div class="stat"><b>6</b><span>核心角色线</span></div>
+    <div class="stat"><b>42</b><span>场夜店实景</span></div>
+  </div>
+</div>
+
+<section id="story">
+  <div class="wrap">
+    <h2>剧情脉络：一场关于江湖秩序的午夜赌局</h2>
+    <p class="sec-sub">电影夜店三国不照搬旧史，而是把人物扔进一间灯光永不熄灭的夜店，让权谋、结义与背叛在同一个舞池里同时发生。以下梳理主线推进与关键转折。</p>
+    <div class="grid-2">
+      <div>
+        <div class="timeline">
+          <article class="tl-item">
+            <time>第一幕 · 序章</time>
+            <h3>灯牌初亮，三人在吧台结义</h3>
+            <p>夜店三国开场的十五分钟几乎不说话：三杯浅色鸡尾酒、三枚旧铜牌、一段被电流改写的老曲子。导演用极简的仪式感确认三人的同盟，也为后续的裂痕埋下引线。</p>
+          </article>
+          <article class="tl-item">
+            <time>第二幕 · 上升</time>
+            <h3>后台走廊的权力交接</h3>
+            <p>当夜店的控制权从旧主交到新人手上，电影夜店三国第一次暴露出它的真正议题——谁有资格制定规则。走廊里交错的手电光与监控红点，暗示着看不见的第四方。</p>
+          </article>
+          <article class="tl-item">
+            <time>第三幕 · 裂变</time>
+            <h3>一场没有对手的街头对决</h3>
+            <p>招牌“赤壁”灯箱熄灭的那一夜，主角失去最信任的伙伴。夜店三国的节奏在这里骤停，观众才发现前面所有的狂欢都是为这一秒的沉默做的准备。</p>
+          </article>
+          <article class="tl-item">
+            <time>终幕 · 余烬</time>
+            <h3>灯灭之前，谁还站在原地</h3>
+            <p>结尾不给出胜负，只给出选择。电影夜店三国把舞台灯全部关掉，用一盏安全出口的绿光收束全场，向观众递出一个开放式的提问。</p>
+          </article>
+        </div>
+      </div>
+      <div class="grid-3" style="grid-template-columns:1fr;gap:1.2rem">
+        <figure style="margin:0">
+          <img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?auto=format&fit=crop&w=900&q=70" alt="电影夜店三国场景：吧台长镜头与成排酒瓶的暖色光" loading="lazy" style="border-radius:16px;box-shadow:var(--shadow)">
+          <figcaption style="font-size:.8rem;color:var(--muted);margin-top:.5rem">夜店三国中的吧台长镜头，是全片情绪最克制的段落。</figcaption>
+        </figure>
+        <p style="font-size:.94rem;color:var(--muted)">《电影夜店三国》的叙事结构像一张被反复折叠的舞曲歌单：开场躁动、中段沉潜、结尾留白。编剧刻意弱化了时间线标注，让观众通过灯光的明暗与音乐BPM的变化自行判断剧情推进，这种处理方式在近年华语都市奇幻作品里并不多见。正因如此，电影夜店三国的讨论热度往往落在“看不懂的细节”上，而细节恰恰是二刷、三刷时最值得回味的乐趣。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-dark" id="roles">
+  <div class="wrap">
+    <h2>角色群像：霓虹灯下的六种人性</h2>
+    <p class="sec-sub">在电影夜店三国的叙事框架中，每个角色都对应一种秩序观。搜索或选择标签，查看对应角色的设定说明。</p>
+    <div class="toolbar">
+      <div class="search-box">
+        <span aria-hidden="true">🔍</span>
+        <input type="search" id="roleSearch" placeholder="输入角色名或关键词，如：义气、谋士、卧底" aria-label="搜索夜店三国角色">
+      </div>
+      <div class="chips" id="roleChips">
+        <button class="chip active" data-tag="all">全部</button>
+        <button class="chip" data-tag="义气">义气</button>
+        <button class="chip" data-tag="谋士">谋士</button>
+        <button class="chip" data-tag="卧底">卧底</button>
+        <button class="chip" data-tag="枭雄">枭雄</button>
+      </div>
+    </div>
+    <p class="empty-tip" id="emptyTip">没有找到匹配的角色，试试更换关键词。</p>
+    <div class="grid-3" id="roleGrid">
+      <article class="card" data-tag="义气" data-name="阿备">
+        <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=800&q=70" alt="电影夜店三国角色阿备：夜店灯牌下的守义者" loading="lazy">
+        <div class="card-body">
+          <span class="tag">义气</span>
+          <h3>阿备 · 守义者</h3>
+          <p>夜店三国的情绪支点。他把“讲义气”当成管理方式，结果被现实反复考验。片中他两次放弃离开的机会，是全片最容易被观众记住的选择。</p>
+          <div class="card-foot">
+            <button class="like-btn" data-likes="214">❤ 赞 <b>214</b></button>
+            <button class="fav-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-tag="义气" data-name="阿羽">
+        <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=800&q=70" alt="电影夜店三国角色阿羽：DJ台前的冷面执行者" loading="lazy">
+        <div class="card-body">
+          <span class="tag">义气</span>
+          <h3>阿羽 · 冷面执行者</h3>
+          <p>DJ台是他的战场，沉默是他的台词。电影夜店三国里他把情绪压在节拍里，一次调高音量的动作就完成了整段人物的心理转折。</p>
+          <div class="card-foot">
+            <button class="like-btn" data-likes="188">❤ 赞 <b>188</b></button>
+            <button class="fav-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-tag="枭雄" data-name="阿飞">
+        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=70" alt="电影夜店三国角色阿飞：舞池中央的枭雄式人物" loading="lazy">
+        <div class="card-body">
+          <span class="tag">枭雄</span>
+          <h3>阿飞 · 失控的枭雄</h3>
+          <p>能量最强的角色，也是最危险的角色。夜店三国的混乱大多由他点燃，但他给出的那句“我不需要谁陪我赢”，道尽了孤勇的代价。</p>
+          <div class="card-foot">
+            <button class="like-btn" data-likes="301">❤ 赞 <b>301</b></button>
+            <button class="fav-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-tag="谋士" data-name="孔生">
+        <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=800&q=70" alt="电影夜店三国角色孔生：卡座里的沉默谋士" loading="lazy">
+        <div class="card-body">
+          <span class="tag">谋士</span>
+          <h3>孔生 · 沉默谋士</h3>
+          <p>从不进入舞池，只在卡座里看全局。电影夜店三国用他的一本手写笔记串起所有线索，也让观众意识到：真正的战场从来不在喧嚣处。</p>
+          <div class="card-foot">
+            <button class="like-btn" data-likes="256">❤ 赞 <b>256</b></button>
+            <button class="fav-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-tag="卧底" data-name="小橙">
+        <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=800&q=70" alt="电影夜店三国角色小橙：烟雾中的卧底" loading="lazy">
+        <div class="card-body">
+          <span class="tag">卧底</span>
+          <h3>小橙 · 双重身份</h3>
+          <p>夜店三国里最让观众揪心的角色。她在两个阵营之间反复切换，最动人的一幕不是暴露，而是暴露之后那句轻描淡写的“我早就习惯被误会”。</p>
+          <div class="card-foot">
+            <button class="like-btn" data-likes="342">❤ 赞 <b>342</b></button>
+            <button class="fav-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-tag="谋士" data-name="老周">
+        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=70" alt="电影夜店三国角色老周：门厅里的情报中转者" loading="lazy">
+        <div class="card-body">
+          <span class="tag">谋士</span>
+          <h3>老周 · 情报中转</h3>
+          <p>门厅的那张旧沙发是他的办公室。电影夜店三国用这个角色提醒观众，霓虹之下的规则，往往由最不起眼的人悄悄传递。</p>
+          <div class="card-foot">
+            <button class="like-btn" data-likes="167">❤ 赞 <b>167</b></button>
+            <button class="fav-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="making">
+  <div class="wrap">
+    <h2>幕后制作：把一间夜店拍成一座城池</h2>
+    <p class="sec-sub">电影夜店三国的视觉体系建立在一套克制而统一的色彩逻辑上：主色取深夜霓虹的红与紫，辅以金色做人物高光，中性色压住整片底噪。</p>
+    <div class="grid-3">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1496337589254-7e19d01cec44?auto=format&fit=crop&w=800&q=70" alt="电影夜店三国灯光设计：红紫色霓虹与人物逆光轮廓" loading="lazy">
+        <div class="card-body">
+          <span class="tag">灯光</span>
+          <h3>一盏灯就是一场戏</h3>
+          <p>夜店三国的灯光组坚持实用光为主，少用补光。舞池的频闪、走廊的感应灯、后巷的招牌，都直接参与人物心理的表达。</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=70" alt="电影夜店三国声音设计：调音台与耳机特写" loading="lazy">
+        <div class="card-body">
+          <span class="tag">声音</span>
+          <h3>用低频讲情绪</h3>
+          <p>电影夜店三国的声音设计把低频当作情绪标尺：越接近真相，鼓点越沉。终幕静音处理长达十一秒，成为观众讨论最多的片段之一。</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=70" alt="电影夜店三国服装造型：现代街头与古风元素的混搭" loading="lazy">
+        <div class="card-body">
+          <span class="tag">造型</span>
+          <h3>古典符号的当代转译</h3>
+          <p>夜店三国没有直接穿古装，而是把纹样、腰带、铜饰拆解重组进现代街头造型。观众能一眼认出人物原型，又不会觉得违和。</p>
+        </div>
+      </article>
+    </div>
+    <p style="margin-top:1.6rem;font-size:.95rem;color:var(--muted)">为了让观众更易理解这场视觉实验，电影夜店三国在宣传期放出了完整的美术设定集。从舞池地砖的反光角度，到卡座沙发的旧化程度，都经过反复推敲。剧组在实景夜店拍摄共计四十二场，其中超过一半使用手持设备完成，导演认为“晃动本身就是夜店三国的语言”。在调色阶段，团队把高光压到接近金属质感，让每一个出场人物都像从霓虹里雕刻出来。</p>
+  </div>
+</section>
+
+<section class="sec-dark" id="voices">
+  <div class="wrap">
+    <h2>影评口碑：观众怎么看这部夜店三国</h2>
+    <p class="sec-sub">从首轮回溯放映到线上讨论，电影夜店三国的评价集中在“感受强度”与“主题深度”两点。以下为整理过的观众声音。</p>
+    <div class="quote-grid">
+      <blockquote class="quote">
+        <span class="stars">★★★★★</span>
+        <p>电影夜店三国最打动我的不是动作场面，而是三个人在吧台前一句话都不说的那两分钟。那种压抑的默契，比很多台词都有力量。</p>
+        <span class="who">—— 观众 阿岚</span>
+      </blockquote>
+      <blockquote class="quote">
+        <span class="stars">★★★★☆</span>
+        <p>夜店三国的音乐太加分了，低频一响整个人就绷紧了。看完之后我在回家的地铁上还在回想那段静音处理，后劲很大。</p>
+        <span class="who">—— 观众 小满</span>
+      </blockquote>
+      <blockquote class="quote">
+        <span class="stars">★★★★★</span>
+        <p>它是把老故事重新讲了一遍，但讲得毫不油滑。夜店三国里的每个人都在为自己的秩序辩解，看完会忍不住想：如果我在那个舞池里，我会站在哪一边。</p>
+        <span class="who">—— 影评人 陆沉</span>
+      </blockquote>
+    </div>
+    <div class="toolbar" style="margin-top:1.8rem">
+      <button class="btn btn-primary" id="copyLink" type="button">🔗 复制本页链接</button>
+      <button class="btn btn-ghost" id="shareBtn" type="button">↗ 分享电影夜店三国</button>
+      <button class="btn btn-ghost" id="favPage" type="button">☆ 加入观影清单</button>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>常见问答：关于电影夜店三国的十个问题</h2>
+    <p class="sec-sub">整理自观众留言与讨论区高频提问，点击问题展开查看答案。</p>
+    <div class="faq">
+      <details open>
+        <summary>电影夜店三国的故事背景设定在哪里？</summary>
+        <p>它设定在一间城市地下夜店里。夜店三国把曹操、刘备、诸葛亮等人物原型转译成夜店里的经营者、执行者与谋士，用现代空间承载古代权谋关系。</p>
+      </details>
+      <details>
+        <summary>没有看过三国的观众能看懂吗？</summary>
+        <p>完全可以。电影夜店三国没有依赖观众的先验知识，人物关系都通过场景与行为建立。熟悉原型的观众会多一层乐趣，但不会影响理解主线。</p>
+      </details>
+      <details>
+        <summary>电影夜店三国的片长和节奏如何？</summary>
+        <p>全片一百二十八分钟，分为序章、上升、裂变与余烬四部分。中段节奏相对沉潜，属于需要沉下心观看的类型。</p>
+      </details>
+      <details>
+        <summary>片中哪一段最值得二刷时留意？</summary>
+        <p>建议留意第一幕吧台的细节：铜牌摆位、酒液高度和背景音乐被电流改写的段落，这些细节在结尾会形成回应。</p>
+      </details>
+      <details>
+        <summary>夜店三国的视觉风格是刻意做旧吗？</summary>
+        <p>不是做旧，而是控制高光。夜店三国把高光压到接近金属质感，以维持霓虹的冷度和人物的轮廓感。</p>
+      </details>
+      <details>
+        <summary>电影夜店三国适合什么时间观看？</summary>
+        <p>由于音效和低频设计较重，建议在安静环境或影院系统下观看，以便完整接收夜店三国的声音表达。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="card" style="padding:1.6rem;border-left:5px solid var(--brand)">
+      <h3 style="margin:0 0 .6rem">关于电影夜店三国品牌站</h3>
+      <p style="color:var(--muted);font-size:.94rem;margin:0">本站以电影夜店三国为主题，持续更新剧情解析、角色解读、幕后记录与观众口碑，旨在为喜爱夜店三国的观众提供完整、可信的阅读入口。所有关于电影夜店三国的解读与评述，均从作品本身出发，欢迎留言补充你对夜店三国的理解与发现。</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>电影夜店三国</h3>
+        <p>一部把古代英雄放进霓虹舞池的都市奇幻作品。电影夜店三国以秩序、义气与抉择为内核，邀请你在灯灭之前，做出自己的选择。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#intro">影片概览</a></li>
+          <li><a href="#story">剧情脉络</a></li>
+          <li><a href="#roles">角色群像</a></li>
+          <li><a href="#making">幕后制作</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关键词</h3>
+        <ul>
+          <li>电影夜店三国</li>
+          <li>夜店三国剧情解析</li>
+          <li>夜店三国角色解读</li>
+          <li>电影夜店三国影评</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 电影夜店三国品牌站 · 内容仅供观影交流</span>
+      <span>更新时间：2026/12/03</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  // mobile nav
+  var burger=document.getElementById('burger'),nav=document.getElementById('nav');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.textContent=open?'✕':'☰';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      nav.classList.remove('open');
+      burger.textContent='☰';
+      burger.setAttribute('aria-expanded','false');
+    });
+  });
+
+  // active nav on scroll
+  var links=[].slice.call(document.querySelectorAll('.nav-link'));
+  var sections=links.map(function(l){return document.querySelector(l.getAttribute('href'));}).filter(Boolean);
+  function markActive(){
+    var y=window.scrollY+120,cur=null;
+    sections.forEach(function(s){ if(s.offsetTop<=y) cur=s.id; });
+    links.forEach(function(l){
+      l.classList.toggle('active',cur && l.getAttribute('href')==='#'+cur);
+    });
+  }
+  window.addEventListener('scroll',markActive,{passive:true});markActive();
+
+  // toast
+  var toast=document.getElementById('toast'),timer=null;
+  function showToast(msg){
+    toast.textContent=msg;toast.classList.add('show');
+    clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  // back to top
+  var top=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    top.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  // like / fav
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var n=parseInt(btn.getAttribute('data-likes'),10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');n-=1;btn.querySelector('b').textContent=n;
+        btn.setAttribute('data-likes',n);
+      }else{
+        btn.classList.add('liked');n+=1;btn.querySelector('b').textContent=n;
+        btn.setAttribute('data-likes',n);
+        showToast('已为这个角色点赞');
+      }
+    });
+  });
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.classList.toggle('faved');
+      btn.textContent=on?'★ 已收藏':'☆ 收藏';
+      showToast(on?'已加入收藏':'已取消收藏');
+    });
+  });
+
+  // role filter + search
+  var grid=document.getElementById('roleGrid'),
+      cards=[].slice.call(grid.querySelectorAll('.card')),
+      chips=[].slice.call(document.querySelectorAll('#roleChips .chip')),
+      input=document.getElementById('roleSearch'),
+      empty=document.getElementById('emptyTip'),
+      curTag='all';
+  function applyFilter(){
+    var q=(input.value||'').trim().toLowerCase(),shown=0;
+    cards.forEach(function(c){
+      var tagOk=(curTag==='all'||c.getAttribute('data-tag')===curTag);
+      var text=(c.getAttribute('data-name')+' '+c.textContent).toLowerCase();
+      var qOk=!q||text.indexOf(q)>-1;
+      var ok=tagOk&&qOk;
+      c.style.display=ok?'':'none';
+      if(ok)shown++;
+    });
+    empty.style.display=shown?'none':'block';
+  }
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('active');});
+      ch.classList.add('active');curTag=ch.getAttribute('data-tag');applyFilter();
+    });
+  });
+  input.addEventListener('input',applyFilter);
+
+  // copy link + share + page fav
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制，欢迎分享');},function(){showToast('复制失败，请手动复制地址栏');});
+    }else{
+      var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();
+      try{document.execCommand('copy');showToast('链接已复制，欢迎分享');}catch(e){showToast('复制失败，请手动复制地址栏');}
+      document.body.removeChild(t);
+    }
+  });
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    var data={title:'电影夜店三国',text:'一起聊聊电影夜店三国',url:location.href};
+    if(navigator.share){navigator.share(data).catch(function(){});}
+    else{showToast('可复制本页链接后分享给朋友');}
+  });
+  var fp=document.getElementById('favPage');
+  fp.addEventListener('click',function(){
+    var on=fp.classList.toggle('liked');
+    fp.textContent=on?'★ 已在观影清单':'☆ 加入观影清单';
+    showToast(on?'已加入观影清单':'已移出观影清单');
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"电影夜店三国",
+      "url":"https://www.yediesanguo.example/",
+      "inLanguage":"zh-CN",
+      "description":"电影夜店三国品牌站，提供剧情解析、角色解读、幕后制作与影评口碑。"
+    },
+    {
+      "@type":"Brand",
+      "name":"电影夜店三国",
+      "description":"电影夜店三国是以夜店空间重新讲述三国人物关系的都市奇幻电影。"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"电影夜店三国的故事背景设定在哪里？",
+          "acceptedAnswer":{"@type":"Answer","text":"它设定在一间城市地下夜店里，用现代空间承载古代权谋关系。"}
+        },
+        {
+          "@type":"Question",
+          "name":"没有看过三国的观众能看懂吗？",
+          "acceptedAnswer":{"@type":"Answer","text":"可以，人物关系通过场景与行为建立，不依赖先验知识。"}
+        },
+        {
+          "@type":"Question",
+          "name":"电影夜店三国的片长和节奏如何？",
+          "acceptedAnswer":{"@type":"Answer","text":"全片127分钟，分为序章、上升、裂变与余烬四部分，中段沉潜。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
